@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Station 2 - Mass: Interactive Weight & Balances Lab for Grade 7 Science. Learn about mass, SI units, and triple beam balances.">
+    <title>Station 2: Mass ⚖️ | Interactive Science Lab</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="cyber-background"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <main class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="header-badge">SCIENCE LAB • STATION 2</div>
+            <h1>Mass <span class="emoji-bounce">⚖️</span></h1>
+            <p class="subtitle">Exploring the amount of matter in an object</p>
+        </header>
+
+        <!-- STATION INFO CARD -->
+        <section class="card info-card">
+            <div class="card-header">
+                <span class="icon">🔬</span>
+                <h2>What is Mass?</h2>
+            </div>
+            <div class="card-body">
+                <p class="definition">
+                    <strong>Mass</strong> is defined as the <span>amount of matter</span> contained inside an object. It remains the same no matter where you are in the universe! (Unlike weight, which changes with gravity).
+                </p>
+                
+                <div class="si-box">
+                    <span class="si-label">SI Base Unit:</span>
+                    <span class="si-value">kilogram (kg)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE UNIT EXPLORER -->
+        <section class="card unit-card">
+            <div class="card-header">
+                <span class="icon">🔄</span>
+                <h2>Unit Explorer</h2>
+            </div>
+            <div class="card-body">
+                <p class="instruction-text">Slide the bar to explore different units of mass and see their scale!</p>
+                
+                <div class="slider-container">
+                    <input type="range" id="unit-slider" min="1" max="3" value="2" step="1">
+                    <div class="slider-labels">
+                        <span data-val="1">Milligram (mg)</span>
+                        <span data-val="2" class="active">Gram (g)</span>
+                        <span data-val="3">Kilogram (kg)</span>
+                    </div>
+                </div>
+
+                <div class="unit-display-box" id="unit-display">
+                    <div class="unit-value-wrap">
+                        <h3 id="unit-name">Gram (g)</h3>
+                        <p class="unit-math" id="unit-scale">1 g = 0.001 kilograms</p>
+                    </div>
+                    <div class="unit-comparison">
+                        <span class="comparison-icon" id="unit-icon">💵</span>
+                        <p id="unit-comparison-text">About the mass of a single one-dollar bill!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE TRIPLE BEAM BALANCE LAB -->
+        <section class="card simulator-card">
+            <div class="card-header">
+                <span class="icon">🎮</span>
+                <h2>"Balance the Beam!" Simulator</h2>
+            </div>
+            <div class="card-body">
+                <p class="instruction-text">Adjust the sliding weights (riders) below until the balance needle aligns perfectly with the <strong>Zero Mark (0)</strong> to measure the textbook's mass!</p>
+
+                <!-- Tutorial Box -->
+                <div class="tutorial-box">
+                    <h4>💡 How to Balance a Triple Beam:</h4>
+                    <ol>
+                        <li>Move the <strong>Hundreds</strong> slider until the needle drops below 0, then move it back one notch (it should rest at 200g).</li>
+                        <li>Move the <strong>Tens</strong> slider until the needle drops below 0, then move it back one notch (it should rest at 40g).</li>
+                        <li>Slowly slide the <strong>Ones</strong> slider until the needle aligns exactly with the <strong>0 line</strong>.</li>
+                    </ol>
+                    <p class="hint-text"><em>Hint: The textbook's mass is estimated to be between 240g and 250g.</em></p>
+                </div>
+
+                <!-- Simulation Viewport -->
+                <div class="sim-viewport">
+                    <div class="sim-stage" id="sim-stage">
+                        
+                        <!-- Triple Beam Balance SVG -->
+                        <svg class="svg-balance" viewBox="0 0 500 150" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Base Support Stand -->
+                            <rect x="50" y="110" width="380" height="20" rx="4" fill="#3E425D" stroke="#2D3047" stroke-width="2"/>
+                            <rect x="180" y="80" width="30" height="30" fill="#2D3047"/>
+                            
+                            <!-- Pivot Point Indicator -->
+                            <circle cx="195" cy="85" r="5" fill="#E2E8F0"/>
+                            
+                            <!-- Main Beam Structure (Left Pan support and Right beam body) -->
+                            <!-- Pivots at cx=195, cy=85 -->
+                            <g id="moving-balance-arm">
+                                <!-- Horizontal part of rigid beam -->
+                                <path d="M 195 85 L 90 85" fill="none" stroke="#94A3B8" stroke-width="3"/>
+                                
+                                <!-- Self-leveling pan assembly group pivoting at (90, 85) -->
+                                <g id="pivoting-pan-assembly">
+                                    <!-- Vertical hanger part -->
+                                    <path d="M 90 85 L 90 120" fill="none" stroke="#94A3B8" stroke-width="3"/>
+                                    <!-- Metal Pan -->
+                                    <ellipse cx="90" cy="120" rx="35" ry="6" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.5"/>
+                                    <!-- The Textbook sitting on the Pan -->
+                                    <g id="sim-textbook" transform="translate(70, 75)">
+                                        <path d="M 5 0 L 35 0 C 38 0, 38 42, 35 42 L 5 42 Z" fill="#6366F1"/> <!-- Book Cover -->
+                                        <rect x="10" y="2" width="22" height="38" fill="#F8FAFC"/> <!-- Book Pages -->
+                                        <line x1="12" y1="8" x2="28" y2="8" stroke="#E2E8F0" stroke-width="1"/>
+                                        <line x1="12" y1="16" x2="28" y2="16" stroke="#E2E8F0" stroke-width="1"/>
+                                        <line x1="12" y1="24" x2="28" y2="24" stroke="#E2E8F0" stroke-width="1"/>
+                                        <text x="20" y="32" font-family="'Space Grotesk', sans-serif" font-size="7" font-weight="bold" fill="#6366F1" text-anchor="middle">SCI</text>
+                                    </g>
+                                </g>
+
+                                <!-- Right side beams (Where the weights slide) -->
+                                <rect x="195" y="80" width="200" height="10" fill="#64748B" rx="2"/>
+                                <!-- Visual indicator grooves on beams -->
+                                <line x1="220" y1="80" x2="220" y2="90" stroke="#475569" stroke-width="1"/>
+                                <line x1="250" y1="80" x2="250" y2="90" stroke="#475569" stroke-width="1"/>
+                                <line x1="280" y1="80" x2="280" y2="90" stroke="#475569" stroke-width="1"/>
+                                <line x1="310" y1="80" x2="310" y2="90" stroke="#475569" stroke-width="1"/>
+                                <line x1="340" y1="80" x2="340" y2="90" stroke="#475569" stroke-width="1"/>
+                                <line x1="370" y1="80" x2="370" y2="90" stroke="#475569" stroke-width="1"/>
+
+                                <!-- Pointer Needle (at the very right end of the beam) -->
+                                <line x1="395" y1="85" x2="445" y2="85" stroke="#EC4899" stroke-width="2.5"/>
+                                <polygon points="445,85 438,81 438,89" fill="#EC4899"/>
+                            </g>
+
+                            <!-- Stationary Scale on the right (Shows zero mark equilibrium) -->
+                            <path d="M 450 65 L 450 105" stroke="#94A3B8" stroke-width="2"/>
+                            <!-- Zero Mark tick -->
+                            <line x1="445" y1="85" x2="455" y2="85" stroke="#E2E8F0" stroke-width="2"/>
+                            <text x="465" y="89" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="bold" fill="#06B6D4" text-anchor="start">0</text>
+                            
+                            <!-- Scale Ticks above/below 0 -->
+                            <line x1="447" y1="75" x2="453" y2="75" stroke="#64748B" stroke-width="1"/>
+                            <line x1="447" y1="95" x2="453" y2="95" stroke="#64748B" stroke-width="1"/>
+                        </svg>
+
+                    </div>
+                </div>
+
+                <!-- Simulation Controls (Sliders for three beams) -->
+                <div class="sim-controls">
+                    <!-- Hundreds Slider (0 - 500g, steps of 100) -->
+                    <div class="slider-control-wrap">
+                        <div class="slider-label-val">
+                            <label for="beam-100">1. Hundreds Beam (100g Rider):</label>
+                            <span class="rider-val-display" id="val-100">0 g</span>
+                        </div>
+                        <input type="range" id="beam-100" min="0" max="500" value="0" step="100">
+                    </div>
+
+                    <!-- Tens Slider (0 - 90g, steps of 10) -->
+                    <div class="slider-control-wrap">
+                        <div class="slider-label-val">
+                            <label for="beam-10">2. Tens Beam (10g Rider):</label>
+                            <span class="rider-val-display" id="val-10">0 g</span>
+                        </div>
+                        <input type="range" id="beam-10" min="0" max="90" value="0" step="10">
+                    </div>
+
+                    <!-- Ones Slider (0 - 10g, steps of 0.1) -->
+                    <div class="slider-control-wrap">
+                        <div class="slider-label-val">
+                            <label for="beam-1">3. Ones Beam (0.1g Rider):</label>
+                            <span class="rider-val-display" id="val-1">0.0 g</span>
+                        </div>
+                        <input type="range" id="beam-1" min="0" max="10" value="0" step="0.1">
+                    </div>
+
+                    <!-- Readings and Feedback Grid -->
+                    <div class="result-display-grid">
+                        <div class="result-box">
+                            <span class="res-title">Riders Total Mass:</span>
+                            <span class="res-val" id="total-mass-read">0.0 g</span>
+                        </div>
+                        <div class="result-box">
+                            <span class="res-title">Target Object:</span>
+                            <span class="res-val">Science Textbook</span>
+                        </div>
+                        <div class="result-box" id="matching-status-box">
+                            <span class="res-title">Needle Balance Status:</span>
+                            <span class="res-val" id="match-status">Adjust riders to balance!</span>
+                        </div>
+                    </div>
+
+                    <button class="verify-btn" id="btn-check-mass">Check Balance Equilibrium</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEASURING TOOLS CATALOG -->
+        <section class="card tools-card">
+            <div class="card-header">
+                <span class="icon">🛠️</span>
+                <h2>Measuring Tools Catalog</h2>
+            </div>
+            <div class="card-body">
+                <p class="instruction-text">Tap on a tool to see what it measures best and its scientific use.</p>
+                
+                <div class="tools-grid">
+                    <!-- Triple Beam Balance -->
+                    <div class="tool-card active" data-tool="triple-beam">
+                        <div class="tool-card-head">
+                            <span class="tool-emoji">Triple Beam ⚖️</span>
+                            <h3>Triple Beam Balance</h3>
+                        </div>
+                        <p class="tool-desc">Mechanical lab balance. Relies on moving counterweights manually across steel beams.</p>
+                        <div class="tool-specs">
+                            <span><strong>Range:</strong> 0 - 610 g (up to 2 kg with attachment weights)</span>
+                            <span><strong>Precision:</strong> 0.1 g</span>
+                        </div>
+                    </div>
+
+                    <!-- Digital Balance -->
+                    <div class="tool-card" data-tool="digital">
+                        <div class="tool-card-head">
+                            <span class="tool-emoji">Digital Pan 🎛️</span>
+                            <h3>Digital Balance</h3>
+                        </div>
+                        <p class="tool-desc">Standard electronic scale. Displays mass instantly on an LCD screen. Popular in classrooms.</p>
+                        <div class="tool-specs">
+                            <span><strong>Range:</strong> 0.1 g - 3+ kg</span>
+                            <span><strong>Precision:</strong> 0.01 g (10 mg)</span>
+                        </div>
+                    </div>
+
+                    <!-- Analytical Balance -->
+                    <div class="tool-card" data-tool="analytical">
+                        <div class="tool-card-head">
+                            <span class="tool-emoji">Analytical 🔬</span>
+                            <h3>Analytical Balance</h3>
+                        </div>
+                        <p class="tool-desc">High-precision laboratory scale. Enclosed in a glass box to prevent air currents from disrupting measurements.</p>
+                        <div class="tool-specs">
+                            <span><strong>Range:</strong> 0.1 mg - 220 g</span>
+                            <span><strong>Precision:</strong> 0.0001 g (0.1 mg)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHALLENGE LAB -->
+        <section class="card quiz-card">
+            <div class="card-header">
+                <span class="icon">🏆</span>
+                <h2>Challenge Lab</h2>
+            </div>
+            <div class="card-body">
+                <div class="question-container">
+                    <span class="question-tag">CHALLENGE QUESTION</span>
+                    <h3>Which instrument is most accurate for measuring a small amount of powder?</h3>
+                    <p class="question-hint">Hint: Powder weights are extremely tiny. Think about which tool protects the sample from moving air currents!</p>
+                </div>
+
+                <div class="quiz-options">
+                    <button class="quiz-option-btn" data-correct="false">
+                        <span class="option-letter">A</span>
+                        <span class="option-text">Triple Beam Balance</span>
+                    </button>
+                    <button class="quiz-option-btn" data-correct="false">
+                        <span class="option-letter">B</span>
+                        <span class="option-text">Digital Balance</span>
+                    </button>
+                    <button class="quiz-option-btn" data-correct="true">
+                        <span class="option-letter">C</span>
+                        <span class="option-text">Analytical Balance</span>
+                    </button>
+                    <button class="quiz-option-btn" data-correct="false">
+                        <span class="option-letter">D</span>
+                        <span class="option-text">Spring Scale</span>
+                    </button>
+                </div>
+
+                <!-- Feedback Area -->
+                <div class="quiz-feedback-box hidden" id="quiz-feedback">
+                    <span class="feedback-status" id="feedback-icon">🎉</span>
+                    <div class="feedback-text-wrap">
+                        <h4 id="feedback-title">Correct Answer!</h4>
+                        <p id="feedback-desc">Analytical balances are the gold standard for measuring minute powder samples because their enclosed glass chamber shields the pan from tiny drafts of air that would alter the microscopic reading.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>Station 2 – Mass • Designed for Grade 7 Science Lab</p>
+        </footer>
+    </main>
+
+    <!-- Confetti effects container -->
+    <div id="confetti-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
